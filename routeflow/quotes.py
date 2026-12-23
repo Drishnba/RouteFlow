@@ -4,10 +4,10 @@ class QuoteService:
         self._recent = {}
 
     def quote(self, zone, weight, service):
-        route = (zone, weight)
-        if route not in self._recent:
-            self._recent[route] = self.tariffs.calculate(zone, weight, service)
-        return self._recent[route]
+        key = (self.tariffs.version, zone, weight, service)
+        if key not in self._recent:
+            self._recent[key] = self.tariffs.calculate(zone, weight, service)
+        return self._recent[key]
 
     def refresh(self):
         self._recent.clear()

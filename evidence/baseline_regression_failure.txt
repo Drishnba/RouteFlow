@@ -1,0 +1,100 @@
+test_confirmed_amount_is_immutable_in_receipt (test_regressions.RouteRegressionTests.test_confirmed_amount_is_immutable_in_receipt) ... ok
+test_dispatch_lanes_remain_distinct (test_regressions.RouteRegressionTests.test_dispatch_lanes_remain_distinct) ... ok
+test_same_route_different_service_booking_amounts (test_regressions.RouteRegressionTests.test_same_route_different_service_booking_amounts) ... FAIL
+test_same_route_different_service_has_different_quote (test_regressions.RouteRegressionTests.test_same_route_different_service_has_different_quote) ... FAIL
+test_tariff_update_affects_next_quote_without_restart (test_regressions.RouteRegressionTests.test_tariff_update_affects_next_quote_without_restart) ... FAIL
+test_unknown_zone_is_rejected (test_regressions.RouteRegressionTests.test_unknown_zone_is_rejected) ... ERROR
+test_weight_must_be_positive_integer (test_regressions.RouteRegressionTests.test_weight_must_be_positive_integer) ... 
+  test_weight_must_be_positive_integer (test_regressions.RouteRegressionTests.test_weight_must_be_positive_integer) (value=1.5) ... FAIL
+  test_weight_must_be_positive_integer (test_regressions.RouteRegressionTests.test_weight_must_be_positive_integer) (value=True) ... FAIL
+  test_weight_must_be_positive_integer (test_regressions.RouteRegressionTests.test_weight_must_be_positive_integer) (value='2') ... ERROR
+
+======================================================================
+ERROR: test_unknown_zone_is_rejected (test_regressions.RouteRegressionTests.test_unknown_zone_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/final_routeflow/01_routeflow_python/tests/test_regressions.py", line 32, in test_unknown_zone_is_rejected
+    with self.assertRaises(ValueError): self.app.bookings.confirm("west", 2, "standard")
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/final_routeflow/01_routeflow_python/routeflow/bookings.py", line 30, in confirm
+    amount = self.quotes.quote(zone, weight, service)
+  File "/mnt/data/final_routeflow/01_routeflow_python/routeflow/quotes.py", line 9, in quote
+    self._recent[route] = self.tariffs.calculate(zone, weight, service)
+                          ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/final_routeflow/01_routeflow_python/routeflow/tariffs.py", line 10, in calculate
+    return self.rates[zone] * weight * self.factors[service]
+           ~~~~~~~~~~^^^^^^
+KeyError: 'west'
+
+======================================================================
+ERROR: test_weight_must_be_positive_integer (test_regressions.RouteRegressionTests.test_weight_must_be_positive_integer) (value='2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/final_routeflow/01_routeflow_python/tests/test_regressions.py", line 29, in test_weight_must_be_positive_integer
+    self.app.bookings.confirm("north", value, "standard")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/final_routeflow/01_routeflow_python/routeflow/bookings.py", line 28, in confirm
+    if weight <= 0 or service not in ("standard", "express"):
+       ^^^^^^^^^^^
+TypeError: '<=' not supported between instances of 'str' and 'int'
+
+======================================================================
+FAIL: test_same_route_different_service_booking_amounts (test_regressions.RouteRegressionTests.test_same_route_different_service_booking_amounts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/final_routeflow/01_routeflow_python/tests/test_regressions.py", line 14, in test_same_route_different_service_booking_amounts
+    self.assertEqual((a["amount"], b["amount"]), (200, 400))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (200, 200) != (200, 400)
+
+First differing element 1:
+200
+400
+
+- (200, 200)
+?       ^
+
++ (200, 400)
+?       ^
+
+
+======================================================================
+FAIL: test_same_route_different_service_has_different_quote (test_regressions.RouteRegressionTests.test_same_route_different_service_has_different_quote)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/final_routeflow/01_routeflow_python/tests/test_regressions.py", line 9, in test_same_route_different_service_has_different_quote
+    self.assertEqual(self.app.quotes.quote("north", 2, "express"), 400)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 400
+
+======================================================================
+FAIL: test_tariff_update_affects_next_quote_without_restart (test_regressions.RouteRegressionTests.test_tariff_update_affects_next_quote_without_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/final_routeflow/01_routeflow_python/tests/test_regressions.py", line 19, in test_tariff_update_affects_next_quote_without_restart
+    self.assertEqual(self.app.quotes.quote("north", 2, "standard"), 240)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 240
+
+======================================================================
+FAIL: test_weight_must_be_positive_integer (test_regressions.RouteRegressionTests.test_weight_must_be_positive_integer) (value=1.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/final_routeflow/01_routeflow_python/tests/test_regressions.py", line 28, in test_weight_must_be_positive_integer
+    with self.subTest(value=value), self.assertRaises(ValueError):
+                                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_weight_must_be_positive_integer (test_regressions.RouteRegressionTests.test_weight_must_be_positive_integer) (value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/final_routeflow/01_routeflow_python/tests/test_regressions.py", line 28, in test_weight_must_be_positive_integer
+    with self.subTest(value=value), self.assertRaises(ValueError):
+                                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.005s
+
+FAILED (failures=5, errors=2)
